@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ==========================================================================
+   GLOBAL THEME COLOR CONFIGURATION (CHANGE YOUR PRIMARY COLOR HERE)
+   Change the hex codes below to change the theme across the entire website!
+   ========================================================================== */
+:root {
+  /* Line 9: Main Primary Accent Color (Change this Hex to any color, e.g. #E04156, #2563EB for Blue, #059669 for Green, #7C3AED for Purple) */
+  --theme-primary: #E04156; 
+
+  /* Line 12: Dark Primary Color (For hover states, header logos, deep borders) */
+  --theme-primary-dark: #E04156;
+
+  /* Line 15: Medium Tone (For secondary badges, active borders) */
+  --theme-primary-medium: #E04156;
+
+  /* Line 18: Light Tint (For card backgrounds, pills, highlights) */
+  --theme-primary-light: #FFE3E3;
+
+  /* Line 21: Ultra Light Soft Background Tint */
+  --theme-primary-soft: #FFF5F5;
+
+  /* Line 24: Entire App Background Color (Change this Hex to customize page background) */
+  --theme-app-bg: #FDF8F7;
+}
+
+@theme inline {
+  --color-rose-50: var(--theme-primary-soft);
+  --color-rose-100: var(--theme-primary-light);
+  --color-rose-200: var(--theme-primary-light);
+  --color-rose-300: var(--theme-primary-medium);
+  --color-rose-400: var(--theme-primary-medium);
+  --color-rose-500: var(--theme-primary-medium);
+  --color-rose-600: var(--theme-primary);
+  --color-rose-700: var(--theme-primary-dark);
+  --color-rose-800: var(--theme-primary-dark);
+  --color-rose-900: var(--theme-primary-dark);
+  --color-rose-950: var(--theme-primary-dark);
+
+  --color-red-50: var(--theme-primary-soft);
+  --color-red-100: var(--theme-primary-light);
+  --color-red-500: var(--theme-primary-medium);
+  --color-red-600: var(--theme-primary);
+  --color-red-700: var(--theme-primary-dark);
+  --color-red-800: var(--theme-primary-dark);
+}
+
+@layer base {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--theme-app-bg) !important;
+  }
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Clean custom Leaflet pins styled like Google Maps */
+.rakt-gmap-marker-icon,
+.rakt-gmap-user-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #e5e3df;
+}
+
+/* Global utility aliases for theme */
+.bg-app-theme {
+  background-color: var(--theme-app-bg) !important;
+}
+
+.bg-primary-theme {
+  background-color: var(--theme-primary) !important;
+}
+
+.text-primary-theme {
+  color: var(--theme-primary) !important;
+}
+
+.border-primary-theme {
+  border-color: var(--theme-primary) !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
